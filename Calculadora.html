@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Calculado</title>
+    
+    
+    <style>
+        body{
+            background-color: #201242;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI',sans-serif;
+        }
+
+        .calculadora{
+            background: #303134;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #000;
+            width: 260px;
+        }
+
+        #display{
+            width: 100%;
+            height: 50px;
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 10px;
+            border: none;
+            background-color: #111;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .botoes{
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        button{
+            padding: 20px;
+            font-size: 18px;
+            background: #3c4043;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover{
+            background: #5f6368;
+        }
+        button.zero{
+            grid-column: span 2;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculadora">
+        <input type="text" id="display" disabled>
+        <div class="botoes">
+            <button onclick="limpar()">C</button>
+            <button onclick="apagar()">←</button>
+            <button onclick="adicionar('/')">÷</button>
+            <button onclick="adicionar('*')">x</button>
+
+            <button onclick="adicionar('7')">7</button>
+            <button onclick="adicionar('8')">8</button>
+            <button onclick="adicionar('9')">9</button>
+            <button onclick="adicionar('-')">-</button>
+            
+            <button onclick="adicionar('4')">4</button>
+            <button onclick="adicionar('5')">5</button>
+            <button onclick="adicionar('6')">6</button>
+            <button onclick="adicionar('+')">+</button>
+
+            <button onclick="adicionar('1')">1</button>
+            <button onclick="adicionar('2')">2</button>
+            <button onclick="adicionar('3')">3</button>
+            <button onclick="calcular()">=</button>
+
+            <button onclick="adicionar('0')" class="zero">0</button>
+            <button onclick="adicionar('.')">.</button>
+        </div>
+    </div>
+<script src="script.js"></script>
+<script>
+    //criar a função adicionar
+    function adicionar(valor){
+        document.getElementById('display').value +=valor;
+    }
+
+    //criar a função limpar
+    function limpar(){
+        document.getElementById('display').value ='';
+    }
+
+    //criar a função apagar
+    function apagar(){
+        let display = document.getElementById('display');
+        display.value = display.value.slice(0,-1);
+    }
+
+    //criar a função calcular
+    function calcular(){
+        let display = document.getElementById('display');
+        try {
+            display.value = eval(display.value);
+        }catch (e) {
+            display.value = 'Erro';
+        }
+    } 
+
+</script>
+</body>
+</html>
