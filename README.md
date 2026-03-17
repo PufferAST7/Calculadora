@@ -1,3 +1,5 @@
+📌-Calculadora Web
+
 Sobre o projeto
 
 Este projeto consiste em uma calculadora interativa desenvolvida com HTML, CSS e JavaScript, com foco em praticar lógica de programação e manipulação do DOM.
